@@ -1,14 +1,85 @@
-<form action="https://formsubmit.co/sounavegante@gmail.com" method="POST">
-  <!-- Opcional: assunto do e-mail e retorno para o site após enviar -->
-  <input type="hidden" name="_subject" value="Novo pedido de chaveiros 3D">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://joselitofilhods.github.io/Produtos-3D-por-Maria-Oliveira/">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de Chaveiros 3D</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; padding: 16px; background: #f4f5f7; color: #1f2937; }
+    .box { max-width: 520px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.sub { font-size: 14px; color: #4b5563; margin: 0 0 18px; }
+    label { display: block; font-size: 14px; font-weight: bold; margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #fff; }
+    textarea { min-height: 80px; resize: vertical; }
+    .total-box { margin-top: 14px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; }
+    button { margin-top: 18px; width: 100%; padding: 13px; border: 0; border-radius: 8px; background: #111827; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:active { opacity: .85; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Chaveiros 3D Personalizados</h1>
+    <p class="sub">Preencha os dados abaixo para enviar seu pedido.</p>
 
-  <!-- Seus campos (garanta que cada campo tenha atributo name="...") -->
-  <input type="text" name="nome" placeholder="Seu nome" required>
-  <input type="tel" name="whatsapp" placeholder="WhatsApp" required>
-  <input type="number" name="quantidade" min="30" placeholder="Quantidade (mín. 30)" required>
-  <textarea name="observacoes" placeholder="Modelo, cores, pagamento..."></textarea>
+    <form action="https://formsubmit.co/sounavegante@gmail.com" method="POST">
+      <!-- Configurações do FormSubmit -->
+      <input type="hidden" name="_subject" value="Novo pedido - Chaveiros 3D">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://joselitofilhods.github.io/Produtos-3D-por-Maria-Oliveira/">
 
-  <button type="submit">Enviar pedido</button>
-</form>
+      <label for="nome">Nome ou empresa *</label>
+      <input id="nome" type="text" name="nome_ou_empresa" required>
+
+      <label for="whatsapp">WhatsApp *</label>
+      <input id="whatsapp" type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
+
+      <label for="email">Seu e-mail *</label>
+      <input id="email" type="email" name="email_cliente" required>
+
+      <label for="modelo">Modelo / Estilo *</label>
+      <select id="modelo" name="modelo" required>
+        <option value="">Selecione...</option>
+        <option value="Mascote / Personagem">Mascote / Personagem</option>
+        <option value="Logo da empresa">Logo da empresa</option>
+        <option value="Com QR Code">Com QR Code</option>
+        <option value="Outro modelo">Outro modelo</option>
+      </select>
+
+      <label for="quantidade">Quantidade (mínimo 30 peças) *</label>
+      <input id="quantidade" type="number" name="quantidade" min="30" value="30" required>
+
+      <label for="pagamento">Forma de pagamento *</label>
+      <select id="pagamento" name="forma_pagamento" required>
+        <option value="">Selecione...</option>
+        <option value="Pix / QR Code">Pix / QR Code</option>
+        <option value="Boleto">Boleto</option>
+        <option value="A combinar">A combinar</option>
+      </select>
+
+      <label for="logo">Link da logo / arte ou observações</label>
+      <textarea id="logo" name="detalhes_e_logo" placeholder="Cole o link da imagem/logo, cores desejadas ou diga se vai mandar no WhatsApp"></textarea>
+
+      <div class="total-box" id="resumo">
+        Quantidade selecionada: <strong>30</strong> chaveiros
+      </div>
+
+      <button type="submit">Enviar pedido</button>
+    </form>
+  </div>
+
+  <script>
+    const qtdInput = document.getElementById('quantidade');
+    const resumo = document.getElementById('resumo');
+
+    function atualizarResumo() {
+      const qtd = parseInt(qtdInput.value, 10) || 0;
+      resumo.innerHTML = 'Quantidade selecionada: <strong>' + qtd + '</strong> chaveiros';
+    }
+
+    qtdInput.addEventListener('input', atualizarResumo);
+  </script>
+</body>
+</html>
