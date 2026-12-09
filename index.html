@@ -1,157 +1,58 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produtos 3D por Maria Lenice Oliveira</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
-    body { margin: 0; padding: 16px; background: #f4f5f7; color: #1f2937; }
-    .box { max-width: 520px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-    .topo { border-bottom: 1px solid #e5e7eb; padding-bottom: 14px; margin-bottom: 16px; }
-    h1 {
-      font-size: clamp(19px, 5vw, 24px);
-      font-weight: 800;
-      color: #1b3b6f;
-      margin: 0 0 8px;
-      line-height: 1.25;
-      letter-spacing: -0.3px;
-    }
-    .manter-junto {
-      white-space: nowrap;
-    }
-    .icone-arvore {
-      font-size: 1.15em;
-      line-height: 1;
-    }
-    .empresa { font-size: 14px; font-weight: bold; color: #1f2937; margin: 0 0 6px; line-height: 1.4; }
-    .dados { font-size: 13px; font-weight: normal; color: #374151; line-height: 1.5; margin: 0; }
-    .dados span { display: block; }
-    p.sub { font-size: 14px; color: #4b5563; margin: 0 0 18px; }
-    label { display: block; font-size: 14px; font-weight: bold; margin: 12px 0 5px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #fff; }
-    textarea { min-height: 80px; resize: vertical; }
-    .total-box { margin-top: 14px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px; }
-    button { margin-top: 18px; width: 100%; padding: 13px; border: 0; border-radius: 8px; background: #111827; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
-    button:active { opacity: .85; }
-    .msg { margin-top: 14px; padding: 14px; border-radius: 8px; font-size: 15px; font-weight: bold; display: none; }
-    .msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #10b981; }
-    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #ef4444; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div class="topo">
-      <h1>Produtos 3D por Maria Lenice <span class="manter-junto">Oliveira <span class="icone-arvore">🌳</span></span></h1>
-      <p class="empresa">Navegante Brasil Ltda.</p>
-      <p class="dados">
-        <span>CNPJ: 39.558.343/0001-01</span>
-        <span>WhatsApp: (71) 4042-8903</span>
-        <span>E-mail: sounavegante@gmail.com</span>
-      </p>
-    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const qtdInput = document.getElementById('quantidade');
+      const resumo = document.getElementById('resumo');
+      const form = document.getElementById('pedidoForm');
+      const btn = document.getElementById('btnEnviar');
+      const msg = document.getElementById('mensagem');
 
-    <p class="sub">Preencha os dados abaixo para enviar seu pedido.</p>
-
-    <form id="pedidoForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="0c010681-ef92-4889-a50b-10bfb64dea38">
-      <input type="hidden" name="subject" value="Novo pedido - Produtos 3D por Maria Lenice Oliveira">
-      <input type="hidden" name="from_name" value="Produtos 3D por Maria Lenice Oliveira">
-
-      <label for="nome">Nome ou empresa *</label>
-      <input id="nome" type="text" name="nome_ou_empresa" required>
-
-      <label for="whatsapp">WhatsApp *</label>
-      <input id="whatsapp" type="tel" name="whatsapp" placeholder="(00) 00000-0000" required>
-
-      <label for="email">Seu e-mail *</label>
-      <input id="email" type="email" name="email_cliente" required>
-
-      <label for="modelo">Modelo / Estilo *</label>
-      <select id="modelo" name="modelo" required>
-        <option value="">Selecione...</option>
-        <option value="Logo no bolso">Logo no bolso</option>
-        <option value="QR Code">QR Code</option>
-        <option value="Meu business">Meu business</option>
-      </select>
-
-      <label for="quantidade">Quantidade (mínimo 30 peças) *</label>
-      <input id="quantidade" type="number" name="quantidade" min="30" value="30" required>
-
-      <label for="pagamento">Forma de pagamento *</label>
-      <select id="pagamento" name="forma_pagamento" required>
-        <option value="">Selecione...</option>
-        <option value="Boleto">Boleto</option>
-        <option value="Pix">Pix</option>
-      </select>
-
-      <label for="entrega">Entrega *</label>
-      <select id="entrega" name="entrega" required>
-        <option value="">Selecione...</option>
-        <option value="Retirar no endereço">Retirar no endereço</option>
-        <option value="Receber em casa">Receber em casa</option>
-      </select>
-
-      <label for="logo">Link da logo / arte ou observações</label>
-      <textarea id="logo" name="detalhes_e_logo" placeholder="Cole o link da imagem/logo, cores desejadas ou diga se vai mandar no WhatsApp"></textarea>
-
-      <div class="total-box" id="resumo">
-        Quantidade selecionada: <strong>30</strong> chaveiros
-      </div>
-
-      <button type="submit" id="btnEnviar">Enviar pedido</button>
-      <div class="msg" id="mensagem" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-
-  <script>
-    const qtdInput = document.getElementById('quantidade');
-    const resumo = document.getElementById('resumo');
-    const form = document.getElementById('pedidoForm');
-    const btn = document.getElementById('btnEnviar');
-    const msg = document.getElementById('mensagem');
-
-    function atualizarResumo() {
-      const qtd = parseInt(qtdInput.value, 10) || 0;
-      resumo.innerHTML = 'Quantidade selecionada: <strong>' + qtd + '</strong> chaveiros';
-    }
-
-    function mostrarAviso(tipo, texto) {
-      msg.className = 'msg ' + tipo;
-      msg.textContent = texto;
-      msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    qtdInput.addEventListener('input', atualizarResumo);
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = 'Enviando...';
-      msg.className = 'msg';
-      msg.style.display = 'none';
-
-      try {
-        const dados = new FormData(form);
-        const resp = await fetch(form.action, {
-          method: 'POST',
-          body: dados
-        });
-        const resultado = await resp.json();
-
-        if (resultado.success) {
-          form.reset();
-          atualizarResumo();
-          mostrarAviso('ok', 'Enviado! Pedido recebido com sucesso.');
-        } else {
-          mostrarAviso('err', resultado.message || 'Não foi possível enviar o pedido.');
-        }
-      } catch (erro) {
-        mostrarAviso('err', 'Falha de conexão ao enviar. Tente novamente.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Enviar pedido';
+      function atualizarResumo() {
+        const valorLimpo = qtdInput.value.replace(/\D/g, '');
+        const qtd = parseInt(valorLimpo, 10) || 0;
+        resumo.innerHTML = 'Quantidade selecionada: <strong>' + qtd + '</strong> chaveiros';
       }
+
+      qtdInput.addEventListener('input', atualizarResumo);
+      qtdInput.addEventListener('change', atualizarResumo);
+      qtdInput.addEventListener('keyup', atualizarResumo);
+
+      function mostrarAviso(tipo, texto) {
+        msg.className = 'msg ' + tipo;
+        msg.textContent = texto;
+        msg.style.display = 'block';
+        msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        msg.className = 'msg';
+        msg.style.display = 'none';
+
+        try {
+          const dados = new FormData(form);
+          const resp = await fetch(form.action, {
+            method: 'POST',
+            body: dados
+          });
+          const resultado = await resp.json();
+
+          if (resultado.success) {
+            form.reset();
+            qtdInput.value = 30;
+            atualizarResumo();
+            mostrarAviso('ok', 'Enviado! Pedido recebido com sucesso.');
+          } else {
+            mostrarAviso('err', resultado.message || 'Não foi possível enviar o pedido.');
+          }
+        } catch (erro) {
+          mostrarAviso('err', 'Falha de conexão ao enviar. Tente novamente.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Enviar pedido';
+        }
+      });
     });
   </script>
 </body>
