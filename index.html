@@ -16,12 +16,11 @@
       margin: 0 0 8px;
       line-height: 1.25;
       letter-spacing: -0.3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
-    h1 .icone-arvore {
+    .manter-junto {
+      white-space: nowrap;
+    }
+    .icone-arvore {
       font-size: 1.15em;
       line-height: 1;
     }
@@ -43,7 +42,7 @@
 <body>
   <div class="box">
     <div class="topo">
-      <h1>Produtos 3D por Maria Lenice Oliveira <span class="icone-arvore">🌳</span></h1>
+      <h1>Produtos 3D por Maria Lenice <span class="manter-junto">Oliveira <span class="icone-arvore">🌳</span></span></h1>
       <p class="empresa">Navegante Brasil Ltda.</p>
       <p class="dados">
         <span>CNPJ: 39.558.343/0001-01</span>
@@ -119,3 +118,41 @@
 
     function mostrarAviso(tipo, texto) {
       msg.className = 'msg ' + tipo;
+      msg.textContent = texto;
+      msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    qtdInput.addEventListener('input', atualizarResumo);
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      msg.className = 'msg';
+      msg.style.display = 'none';
+
+      try {
+        const dados = new FormData(form);
+        const resp = await fetch(form.action, {
+          method: 'POST',
+          body: dados
+        });
+        const resultado = await resp.json();
+
+        if (resultado.success) {
+          form.reset();
+          atualizarResumo();
+          mostrarAviso('ok', 'Enviado! Pedido recebido com sucesso.');
+        } else {
+          mostrarAviso('err', resultado.message || 'Não foi possível enviar o pedido.');
+        }
+      } catch (erro) {
+        mostrarAviso('err', 'Falha de conexão ao enviar. Tente novamente.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enviar pedido';
+      }
+    });
+  </script>
+</body>
+</html>
