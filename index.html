@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,8 +24,18 @@
       border-radius: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
-    h1 { margin: 0 0 16px; font-size: 22px; color: #1f2937; }
-    label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 14px; color: #374151; }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: #1f2937;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #374151;
+    }
     input, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -52,23 +62,42 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .msg { display: none; margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
-    .msg.ok { background: #dcfce7; color: #166534; }
-    .msg.err { background: #fee2e2; color: #991b1b; }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .msg.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .msg.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
   </style>
 </head>
 <body>
   <main class="card">
     <h1>Fazer pedido</h1>
+
     <form id="pedidoForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="SUA_CHAVE_AQUI" />
+      <!-- Substitua pelo UUID real (36 caracteres) da sua Access Key no Web3Forms -->
+      <input type="hidden" name="access_key" value="COLE_AQUI_O_UUID_DO_WEB3FORMS" />
+      <input type="hidden" name="subject" value="Novo pedido de chaveiros" />
+      <input type="hidden" name="from_name" value="Catálogo de Chaveiros" />
 
       <label for="nome">Nome / Empresa</label>
       <input id="nome" name="nome" type="text" required placeholder="Seu nome ou empresa" />
 
       <label for="email">E-mail ou WhatsApp</label>
-      <input id="email" name="contato" type="text" required placeholder="seu@email.com ou (00) 00000-0000" />
+      <input id="email" name="contato" type="text" required placeholder="seu@email.com ou +353..." />
 
       <label for="quantidade">Quantidade de chaveiros</label>
       <input id="quantidade" name="quantidade" type="number" value="30" min="1" required />
@@ -92,7 +121,7 @@
       const msg = document.getElementById('mensagem');
 
       function atualizarResumo() {
-        const valorLimpo = qtdInput.value.replace(/\D/g, '');
+        const valorLimpo = String(qtdInput.value || '').replace(/\D/g, '');
         const qtd = parseInt(valorLimpo, 10) || 0;
         resumo.innerHTML = 'Quantidade selecionada: <strong>' + qtd + '</strong> chaveiros';
       }
@@ -122,18 +151,31 @@
             headers: { Accept: 'application/json' },
             body: dados
           });
-          const resultado = await resp.json();
 
-          if (resp.ok && resultado.success) {
+          const texto = await resp.text();
+          let resultado = null;
+          try {
+            resultado = JSON.parse(texto);
+          } catch (_) {
+            throw new Error('Resposta inválida do servidor (HTTP ' + resp.status + ').');
+          }
+
+          if (resp.ok && resultado && resultado.success) {
             form.reset();
             qtdInput.value = 30;
             atualizarResumo();
             mostrarAviso('ok', 'Enviado! Pedido recebido com sucesso.');
           } else {
-            mostrarAviso('err', resultado.message || 'Não foi possível enviar o pedido.');
+            mostrarAviso(
+              'err',
+              (resultado && resultado.message) || 'Não foi possível enviar o pedido.'
+            );
           }
         } catch (erro) {
-          mostrarAviso('err', 'Falha de conexão ao enviar. Tente novamente.');
+          mostrarAviso(
+            'err',
+            (erro && erro.message) || 'Falha de conexão ao enviar. Tente novamente.'
+          );
         } finally {
           btn.disabled = false;
           btn.textContent = 'Enviar pedido';
